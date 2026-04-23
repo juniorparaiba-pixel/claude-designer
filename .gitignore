@@ -1,0 +1,58 @@
+# ==========
+# Backend (Java / Maven)
+# ==========
+target/
+*.jar
+*.war
+*.class
+.mvn/wrapper/maven-wrapper.jar
+mvnw
+mvnw.cmd
+
+# ==========
+# Frontend (Node / Vite)
+# ==========
+node_modules/
+dist/
+dist-ssr/
+.vite/
+coverage/
+*.local
+
+# ==========
+# Logs
+# ==========
+*.log
+logs/
+
+# ==========
+# IDE / Editor
+# ==========
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ==========
+# Env files & secrets
+# ==========
+.env
+.env.*
+!.env.example
+!*.env.example
+infra/env/*.env
+!infra/env/*.env.example
+
+# ==========
+# Banco e migrações
+# ==========
+database/migration/stage/
+database/migration/out/
+*.bacpac
+*.bak
+
+# ==========
+# Observabilidade local
+# ==========
+infra/observability/data/

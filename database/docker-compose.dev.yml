@@ -1,0 +1,37 @@
+version: "3.9"
+
+# SQL Server para desenvolvimento local
+#
+# Uso:
+#   docker compose -f database/docker-compose.dev.yml up -d
+#
+# Conexão:
+#   jdbc:sqlserver://localhost:1433;databaseName=agenda;encrypt=true;trustServerCertificate=true
+#   user: sa
+#   pass: Agenda@Dev2026
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: agenda-sqlserver-dev
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Agenda@Dev2026"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P $$MSSQL_SA_PASSWORD -Q 'SELECT 1' -C -N -b",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  sqlserver_data:
+    driver: local

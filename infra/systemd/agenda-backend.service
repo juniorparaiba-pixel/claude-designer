@@ -1,0 +1,31 @@
+[Unit]
+Description=Agenda Backend (Spring Boot)
+After=network.target
+
+[Service]
+Type=simple
+User=agenda
+Group=agenda
+WorkingDirectory=/opt/agenda/backend/current
+EnvironmentFile=/opt/agenda/env/prd.env
+ExecStart=/usr/bin/java \
+  -XX:+UseG1GC \
+  -XX:MaxRAMPercentage=75.0 \
+  -XX:+ExitOnOutOfMemoryError \
+  -Dfile.encoding=UTF-8 \
+  -Djava.security.egd=file:/dev/./urandom \
+  -jar /opt/agenda/backend/current/agenda-backend.jar \
+  --spring.profiles.active=prd
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/agenda/backend/logs /opt/agenda/storage
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
